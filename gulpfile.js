@@ -23,9 +23,9 @@ const paths = {
         themeScss: './build/scss/**/*.scss',
         moduleJS: '../../../modules/**/out/src/js/**/*.js',
         moduleScss: '../../../modules/**/out/src/scss/**/*.scss',
-        themeTpl: './tpl/**/*.tpl',
+        themeTpl: './tpl/**/*.html.twig',
         themeTranslations: ['./de/**/*.php', './en/**/*.php'],
-        moduleTpl: '../../../modules/**/Application/views/**/*.tpl',
+        moduleTpl: '../../../modules/**/Application/views/**/*.html.twig',
         moduleTranslations: '../../../modules/**/Application/translations/**/*.php'
     }
 };
@@ -38,6 +38,12 @@ function copyWidgetJS() {
         .on('end', () => {
             console.log('✅ Widget JS-Files kopiert');
         });
+}
+
+// jQuery (opt-in theme setting "activateJquery"): copied from npm so `npm audit` covers it
+function copyJquery() {
+    return src('./node_modules/jquery/dist/jquery.min.js')
+        .pipe(dest(`${paths.outDir}/js`));
 }
 
 // Widget JS: Minify (nur für prod)
@@ -93,7 +99,7 @@ if (usePurge) {
             // the committed main.min.css would depend on the build machine. A
             // module must ship the CSS it needs. See o3-shop/o3-shop#264.
             content: [
-                './tpl/**/*.tpl',
+                './tpl/**/*.html.twig',
                 './build/js/**/*.js',
             ],
             safelist: [
@@ -228,12 +234,12 @@ function watchDev() {
 // ─────────────────────────────────────────────
 // Task-Gruppen
 exports.dev = series(
-    parallel(buildDevJS, buildDevCSS, copyWidgetJS),
+    parallel(buildDevJS, buildDevCSS, copyWidgetJS, copyJquery),
     watchDev
 );
 
 exports.prod = series(
-    parallel(buildDevJS, buildProdJS, buildDevCSS, buildProdCSS, copyWidgetJS, minifyWidgetJS)
+    parallel(buildDevJS, buildProdJS, buildDevCSS, buildProdCSS, copyWidgetJS, minifyWidgetJS, copyJquery)
 );
 
 // Standard: Produktions-Build
