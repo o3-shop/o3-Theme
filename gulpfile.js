@@ -40,6 +40,12 @@ function copyWidgetJS() {
         });
 }
 
+// jQuery (opt-in theme setting "activateJquery"): copied from npm so `npm audit` covers it
+function copyJquery() {
+    return src('./node_modules/jquery/dist/jquery.min.js')
+        .pipe(dest(`${paths.outDir}/js`));
+}
+
 // Widget JS: Minify (nur für prod)
 async function minifyWidgetJS() {
     try {
@@ -228,12 +234,12 @@ function watchDev() {
 // ─────────────────────────────────────────────
 // Task-Gruppen
 exports.dev = series(
-    parallel(buildDevJS, buildDevCSS, copyWidgetJS),
+    parallel(buildDevJS, buildDevCSS, copyWidgetJS, copyJquery),
     watchDev
 );
 
 exports.prod = series(
-    parallel(buildDevJS, buildProdJS, buildDevCSS, buildProdCSS, copyWidgetJS, minifyWidgetJS)
+    parallel(buildDevJS, buildProdJS, buildDevCSS, buildProdCSS, copyWidgetJS, minifyWidgetJS, copyJquery)
 );
 
 // Standard: Produktions-Build

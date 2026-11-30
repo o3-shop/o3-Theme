@@ -31,7 +31,8 @@
   },
   "dependencies": {
     "@splidejs/splide": "^4.1.4",
-    "bootstrap": "^5.3.8"
+    "bootstrap": "^5.3.8",
+    "jquery": "3.7.1"
   },
   "browserslist": [
     "last 2 versions",
