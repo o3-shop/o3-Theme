@@ -53,6 +53,10 @@ function modifyValue(inputField, change) {
 
 // Schedule form submission with delay if form[data-js="tobasket-change"]
 let submitTimeout;
+export function cancelScheduledSubmit() {
+    clearTimeout(submitTimeout);
+}
+
 function scheduleSubmit(form) {
     if (form) {
         // Clear any existing timeout to avoid rapid submits
@@ -87,6 +91,15 @@ function initTobasket() {
             modifyValue(inputField, 1);
             updateButtons(inputField, minusButton, plusButton, warningBox);
             scheduleSubmit(form);
+        });
+
+        // Enter submits a plain quantity update right away (no implicit submission via a button)
+        inputField.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' && form) {
+                event.preventDefault();
+                cancelScheduledSubmit();
+                form.submit();
+            }
         });
 
         // Event listener for manual input change

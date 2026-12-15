@@ -7147,19 +7147,6 @@
   document.addEventListener("DOMContentLoaded", initAllProductSliders);
   window.initAllProductSliders = initAllProductSliders;
 
-  // build/js/remove-from-basket.js
-  function setRemoveValue(button) {
-    const inputField = button.previousElementSibling;
-    if (inputField && inputField.tagName === "INPUT" && inputField.type === "hidden") {
-      inputField.value = "1";
-    }
-  }
-  document.querySelectorAll("[data-js='remove-from-basket']").forEach((button) => {
-    button.addEventListener("click", function(event) {
-      setRemoveValue(button);
-    });
-  });
-
   // build/js/tobasket.js
   function updateButtons(inputField, minusButton, plusButton, warningBox) {
     const currentValue = parseFloat(inputField.value);
@@ -7197,6 +7184,9 @@
     inputField.value = Math.round(newValue);
   }
   var submitTimeout;
+  function cancelScheduledSubmit() {
+    clearTimeout(submitTimeout);
+  }
   function scheduleSubmit(form) {
     if (form) {
       clearTimeout(submitTimeout);
@@ -7222,6 +7212,13 @@
         modifyValue(inputField, 1);
         updateButtons(inputField, minusButton, plusButton, warningBox);
         scheduleSubmit(form);
+      });
+      inputField.addEventListener("keydown", function(event) {
+        if (event.key === "Enter" && form) {
+          event.preventDefault();
+          cancelScheduledSubmit();
+          form.submit();
+        }
       });
       inputField.addEventListener("input", function() {
         const rawValue = inputField.value;
@@ -7269,6 +7266,30 @@
   }
   window.initTobasket = initTobasket;
   initTobasket();
+
+  // build/js/remove-from-basket.js
+  function setRemoveValue(button) {
+    const inputField = button.previousElementSibling;
+    if (inputField && inputField.tagName === "INPUT" && inputField.type === "hidden") {
+      inputField.value = "1";
+    }
+  }
+  document.querySelectorAll("[data-js='remove-from-basket']").forEach((button) => {
+    button.addEventListener("click", function(event) {
+      const form = button.form;
+      if (!form) {
+        return;
+      }
+      setRemoveValue(button);
+      cancelScheduledSubmit();
+      const marker = document.createElement("input");
+      marker.type = "hidden";
+      marker.name = "removeBtn";
+      marker.value = "1";
+      form.appendChild(marker);
+      form.submit();
+    });
+  });
 
   // build/js/widget/payment-toggle.js
   document.addEventListener("DOMContentLoaded", function() {
