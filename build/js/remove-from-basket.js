@@ -27,3 +27,18 @@ document.querySelectorAll("[data-js='remove-from-basket']").forEach(button => {
         form.submit();
     });
 });
+
+// After back/forward-cache restore the page keeps the removal marker; reset it so a later
+// quantity submit does not remove that row.
+window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) {
+        return;
+    }
+    document.querySelectorAll("input[name='removeBtn']").forEach(marker => marker.remove());
+    document.querySelectorAll("[data-js='remove-from-basket']").forEach(button => {
+        const inputField = button.previousElementSibling;
+        if (inputField && inputField.type === 'hidden') {
+            inputField.value = "0";
+        }
+    });
+});

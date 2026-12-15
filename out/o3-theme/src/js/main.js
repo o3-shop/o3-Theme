@@ -7216,6 +7216,10 @@
       inputField.addEventListener("keydown", function(event) {
         if (event.key === "Enter" && form) {
           event.preventDefault();
+          const amount = parseFloat(inputField.value.replace(",", "."));
+          if (!(amount > 0)) {
+            return;
+          }
           cancelScheduledSubmit();
           form.submit();
         }
@@ -7288,6 +7292,18 @@
       marker.value = "1";
       form.appendChild(marker);
       form.submit();
+    });
+  });
+  window.addEventListener("pageshow", function(event) {
+    if (!event.persisted) {
+      return;
+    }
+    document.querySelectorAll("input[name='removeBtn']").forEach((marker) => marker.remove());
+    document.querySelectorAll("[data-js='remove-from-basket']").forEach((button) => {
+      const inputField = button.previousElementSibling;
+      if (inputField && inputField.type === "hidden") {
+        inputField.value = "0";
+      }
     });
   });
 

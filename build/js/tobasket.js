@@ -97,6 +97,11 @@ function initTobasket() {
         inputField.addEventListener('keydown', function (event) {
             if (event.key === 'Enter' && form) {
                 event.preventDefault();
+                // An empty/invalid amount would be posted as 0 and remove the row, so do nothing.
+                const amount = parseFloat(inputField.value.replace(',', '.'));
+                if (!(amount > 0)) {
+                    return;
+                }
                 cancelScheduledSubmit();
                 form.submit();
             }
