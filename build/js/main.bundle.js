@@ -48,6 +48,7 @@ import './productslider.js';
 import './remove-from-basket.js';
 import './tobasket.js';
 import './widget/payment-toggle.js';
+import './widget/shipping-set.js';
 
 // ─────────────────────────────────────────────
 // MODUL-JS

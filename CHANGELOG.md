@@ -33,6 +33,7 @@ O3-Theme 2.x is the Twig line (branch `b-2.0`) and requires O3-Shop 2.0. O3-Them
 
 ### Fixed
 - Basket: pressing Enter in a quantity field no longer removes an article. Enter now submits the quantity update, and an article is only removed by activating that row's trash button (o3-shop/o3-shop#315).
+- Payment step: choosing a shipping method with the arrow keys no longer loses the keyboard focus. The page still reloads for each choice, but the focus returns to the selected method, so keyboard users can keep moving through the list.
 
 ## [Unreleased]
 
