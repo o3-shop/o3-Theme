@@ -46,6 +46,15 @@ function copyJquery() {
         .pipe(dest(`${paths.outDir}/js`));
 }
 
+// PhotoSwipe (product details gallery): copied from npm so `npm audit` covers it.
+// The skin CSS/images stay vendored (photoswipe.css carries theme overrides).
+function copyPhotoswipe() {
+    return src([
+        './node_modules/photoswipe/dist/photoswipe.min.js',
+        './node_modules/photoswipe/dist/photoswipe-ui-default.min.js',
+    ]).pipe(dest(`${paths.outDir}/js/libs`));
+}
+
 // Widget JS: Minify (nur für prod)
 async function minifyWidgetJS() {
     try {
@@ -234,12 +243,12 @@ function watchDev() {
 // ─────────────────────────────────────────────
 // Task-Gruppen
 exports.dev = series(
-    parallel(buildDevJS, buildDevCSS, copyWidgetJS, copyJquery),
+    parallel(buildDevJS, buildDevCSS, copyWidgetJS, copyJquery, copyPhotoswipe),
     watchDev
 );
 
 exports.prod = series(
-    parallel(buildDevJS, buildProdJS, buildDevCSS, buildProdCSS, copyWidgetJS, minifyWidgetJS, copyJquery)
+    parallel(buildDevJS, buildProdJS, buildDevCSS, buildProdCSS, copyWidgetJS, minifyWidgetJS, copyJquery, copyPhotoswipe)
 );
 
 // Standard: Produktions-Build
