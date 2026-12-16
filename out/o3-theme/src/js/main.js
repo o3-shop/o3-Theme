@@ -7337,6 +7337,42 @@
     });
   });
 
+  // build/js/widget/shipping-set.js
+  document.addEventListener("DOMContentLoaded", function() {
+    const shippingForm = document.querySelector(".payment__delivery");
+    if (!shippingForm) return;
+    const focusKey = "o3-theme:shipping-set-focus";
+    const focusTtl = 1e4;
+    let keyboardUsed = false;
+    shippingForm.addEventListener("keydown", function() {
+      keyboardUsed = true;
+    });
+    shippingForm.addEventListener("pointerdown", function() {
+      keyboardUsed = false;
+    });
+    shippingForm.addEventListener("change", function(e) {
+      if (keyboardUsed && e.target && e.target.name === "sShipSet") {
+        try {
+          sessionStorage.setItem(focusKey, String(Date.now()));
+        } catch (error) {
+        }
+      }
+    });
+    let selectedAt = null;
+    try {
+      selectedAt = sessionStorage.getItem(focusKey);
+      sessionStorage.removeItem(focusKey);
+    } catch (error) {
+      return;
+    }
+    if (selectedAt && Date.now() - Number(selectedAt) < focusTtl) {
+      const selected = shippingForm.querySelector('input[name="sShipSet"]:checked');
+      if (selected) {
+        selected.focus();
+      }
+    }
+  });
+
   // build/js/main.bundle.js
   window.bootstrap = {
     //Alert,
