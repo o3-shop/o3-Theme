@@ -118,7 +118,9 @@
                 <label for="o3rev_freetext">{{ translate({ ident: "O3_REVOCATION_FIELD_FREETEXT_LABEL" }) }}</label>
             </div>
 
-            {# Form-level error (token expired, anti-spam reject). #}
+            {% block captcha_form %}{{ oViewConf.getCaptchaWidget('revocation')|raw }}{% endblock %}
+
+            {# Form-level error (token expired, anti-spam reject, failed captcha). #}
             {% if errors.form %}
                 <div class="alert alert-danger" role="alert">{{ translate({ ident: errors.form }) }}</div>
             {% endif %}
