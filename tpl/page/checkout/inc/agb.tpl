@@ -55,7 +55,7 @@
             [{if $oView->isConfirmAGBActive()}]
                 [{oxifcontent ident="oxrighttocancellegend" object="oContent"}]
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="ord_agb" value="1" id="checkAgbTop">
+                        <input class="form-check-input" type="checkbox" name="ord_agb" value="1" autocomplete="off" id="checkAgbTop">
                         <label class="form-check-label" for="checkAgbTop">
                             [{$oContent->oxcontents__oxcontent->value}]
                         </label>
@@ -73,7 +73,7 @@
             [{if $oxcmp_basket->hasArticlesWithDownloadableAgreement() }]
                 [{oxifcontent ident="oxdownloadableproductsagreement" object="oContent"}]
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="oxdownloadableproductsagreement" value="1" id="oxdownloadableproductsagreement">
+                        <input class="form-check-input" type="checkbox" name="oxdownloadableproductsagreement" value="1" autocomplete="off" id="oxdownloadableproductsagreement">
                         <label class="form-check-label" for="oxdownloadableproductsagreement">
                             [{$oExplanationMarks->getMark('downloadable')}] [{$oContent->oxcontents__oxcontent->value}]
                         </label>
@@ -83,7 +83,7 @@
             [{if $oxcmp_basket->hasArticlesWithIntangibleAgreement() }]
                 [{oxifcontent ident="oxserviceproductsagreement" object="oContent"}]
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="oxserviceproductsagreement" value="1" id="oxserviceproductsagreement">
+                        <input class="form-check-input" type="checkbox" name="oxserviceproductsagreement" value="1" autocomplete="off" id="oxserviceproductsagreement">
                         <label class="form-check-label" for="oxserviceproductsagreement">
                             [{$oExplanationMarks->getMark('intangible')}] [{$oContent->oxcontents__oxcontent->value}]
                         </label>
