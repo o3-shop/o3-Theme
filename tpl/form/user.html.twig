@@ -21,6 +21,12 @@
         {{ script({ include: "js/widget/shippingaddress.js", priority: 10 }) }}
     {% endif %}
 
+    {% if oxcmp_shop.oxshops__oxproductive.value %}
+        {{ script({ include: "js/widget/validate.min.js", priority: 10 }) }}
+    {% else %}
+        {{ script({ include: "js/widget/validate.js", priority: 10 }) }}
+    {% endif %}
+
     <form action="{{ oViewConf.getSelfActionLink()|raw }}" name="order" method="post" class="needs-validation" novalidate>
         {% block user_form %}
             {% set aErrors = oView.getFieldValidationErrors() %}
@@ -72,7 +78,7 @@
 
                     {% block user_shipping_address_choice %}
                         <div class="form-check">
-                            <input data-bs-toggle="collapse" data-bs-target="#user__shippingaddress-change" class="form-check-input" type="checkbox" name="blshowshipaddress" value="0" id="user__shippingaddress-chance"{% if not oView.showShipAddress() %} checked{% endif %} aria-controls="user__shippingaddress-change">
+                            <input class="form-check-input" type="checkbox" name="blshowshipaddress" value="0" id="user__shippingaddress-chance"{% if not oView.showShipAddress() %} checked{% endif %} aria-controls="user__shippingaddress-change" aria-expanded="{% if oView.showShipAddress() %}true{% else %}false{% endif %}">
                             <label class="form-check-label" for="user__shippingaddress-chance">
                                 {{ translate({ ident: "USE_BILLINGADDRESS_FOR_SHIPPINGADDRESS" }) }}
                             </label>

@@ -78,7 +78,7 @@
 
 <div class="row">
     <div class="form-floating mb-3 col-lg-9 pe-xl-0">
-        <input type="text" class="form-control" id="invadr_oxuser__oxstreet" name="invadr[oxuser__oxstreet]" value="{% if invadr.oxuser__oxstreet is not null %}{{ invadr.oxuser__oxstreet|raw }}{% else %}{{ oxcmp_user.oxuser__oxstreet.value|raw }}{% endif %}" maxlength="255" placeholder="{{ translate({ ident: "O3_STREET" }) }}{% if oView.isFieldRequired("oxuser__oxstreet") or oView.isFieldRequired("oxuser__oxstreetnr") %}*{% endif %}"{% if oView.isFieldRequired("oxuser__oxstreet") %} required{% endif %} autocomplete="billing street-address">
+        <input type="text" class="form-control" id="invadr_oxuser__oxstreet" name="invadr[oxuser__oxstreet]" value="{% if invadr.oxuser__oxstreet is not null %}{{ invadr.oxuser__oxstreet|raw }}{% else %}{{ oxcmp_user.oxuser__oxstreet.value|raw }}{% endif %}" maxlength="255" placeholder="{{ translate({ ident: "O3_STREET" }) }}{% if oView.isFieldRequired("oxuser__oxstreet") or oView.isFieldRequired("oxuser__oxstreetnr") %}*{% endif %}"{% if oView.isFieldRequired("oxuser__oxstreet") %} required{% endif %} pattern=".*\p{L}.*|.*\S.*\S.*" autocomplete="billing street-address">
         <label for="invadr_oxuser__oxstreet">{{ translate({ ident: "O3_STREET" }) }}{% if oView.isFieldRequired("oxuser__oxstreet") or oView.isFieldRequired("oxuser__oxstreetnr") %}*{% endif %}</label>
         <div class="invalid-feedback">
             {{ translate({ ident: "DD_FORM_VALIDATION_STREET" }) }}
@@ -96,7 +96,7 @@
 </div>
 
 <div class="row">
-    <div class="form-floating mb-3 col-lg-3">
+    <div class="form-floating mb-3 col-lg-4">
         <input type="text" class="form-control" id="invadr_oxuser__oxzip" name="invadr[oxuser__oxzip]" value="{% if invadr.oxuser__oxzip is not null %}{{ invadr.oxuser__oxzip|raw }}{% else %}{{ oxcmp_user.oxuser__oxzip.value|raw }}{% endif %}" maxlength="16" placeholder="{{ translate({ ident: "O3_POSTAL_CODE" }) }}{% if oView.isFieldRequired("oxuser__oxzip") or oView.isFieldRequired("oxuser__oxcity") %}*{% endif %}"{% if oView.isFieldRequired("oxuser__oxzip") %} required{% endif %} autocomplete="billing postal-code">
         <label for="invadr_oxuser__oxzip">{{ translate({ ident: "O3_POSTAL_CODE" }) }}{% if oView.isFieldRequired("oxuser__oxzip") or oView.isFieldRequired("oxuser__oxcity") %}*{% endif %}</label>
         <div class="invalid-feedback">
@@ -104,8 +104,8 @@
         </div>
         {% include "message/inputvalidation.html.twig" with {aErrors: aErrors.oxuser__oxzip} %}
     </div>
-    <div class="form-floating mb-3 col-lg-9 ps-xl-0">
-        <input type="text" class="form-control" id="invadr_oxuser__oxcity" name="invadr[oxuser__oxcity]" value="{% if invadr.oxuser__oxcity is not null %}{{ invadr.oxuser__oxcity|raw }}{% else %}{{ oxcmp_user.oxuser__oxcity.value|raw }}{% endif %}" maxlength="255" placeholder="{{ translate({ ident: "O3_CITY" }) }}{% if oView.isFieldRequired("oxuser__oxzip") or oView.isFieldRequired("oxuser__oxcity") %}*{% endif %}"{% if oView.isFieldRequired("oxuser__oxcity") %} required{% endif %} autocomplete="billing locality">
+    <div class="form-floating mb-3 col-lg-8 ps-xl-0">
+        <input type="text" class="form-control" id="invadr_oxuser__oxcity" name="invadr[oxuser__oxcity]" value="{% if invadr.oxuser__oxcity is not null %}{{ invadr.oxuser__oxcity|raw }}{% else %}{{ oxcmp_user.oxuser__oxcity.value|raw }}{% endif %}" maxlength="255" placeholder="{{ translate({ ident: "O3_CITY" }) }}{% if oView.isFieldRequired("oxuser__oxzip") or oView.isFieldRequired("oxuser__oxcity") %}*{% endif %}"{% if oView.isFieldRequired("oxuser__oxcity") %} required{% endif %} pattern=".*\p{L}.*" autocomplete="billing locality">
         <label for="invadr_oxuser__oxcity">{{ translate({ ident: "O3_CITY" }) }}{% if oView.isFieldRequired("oxuser__oxzip") or oView.isFieldRequired("oxuser__oxcity") %}*{% endif %}</label>
         <div class="invalid-feedback">
             {{ translate({ ident: "DD_FORM_VALIDATION_CITY" }) }}
