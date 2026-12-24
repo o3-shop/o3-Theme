@@ -7,6 +7,9 @@
     {% set deladr = oConfig.getRequestParameter('deladr') %}
 {% endif %}
 
+{# Disabled while "use billing address as shipping address" is ticked: the fields are then neither validated nor sent, as the server ignores them. js/widget/shippingaddress.js keeps it in step with the checkbox. #}
+<fieldset id="user__shippingaddress-fields" class="user__shippingaddress-fields">
+
 {% if oxcmp_user %}
     {% set aUserAddresses = oxcmp_user.getUserAddresses() %}
 
@@ -100,7 +103,7 @@
                                 {# Straße und Hausnummer #}
                                 <div class="row">
                                     <div class="form-floating mb-3 col-xl-8 pe-xl-0">
-                                        <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" placeholder="{{ translate({ ident: "O3_STREET" }) }}" autocomplete="shipping street-address" value="{% if delivadr.oxaddress__oxstreet.value is not null %}{{ delivadr.oxaddress__oxstreet.value|raw }}{% else %}{{ deladr.oxaddress__oxstreet|raw }}{% endif %}"{% if oView.isFieldRequired("oxaddress__oxstreet") %} required{% endif %}>
+                                        <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" placeholder="{{ translate({ ident: "O3_STREET" }) }}" autocomplete="shipping street-address" value="{% if delivadr.oxaddress__oxstreet.value is not null %}{{ delivadr.oxaddress__oxstreet.value|raw }}{% else %}{{ deladr.oxaddress__oxstreet|raw }}{% endif %}"{% if oView.isFieldRequired("oxaddress__oxstreet") %} required{% endif %} pattern=".*\p{L}.*|.*\S.*\S.*">
                                         <label for="deladr_oxaddress__oxstreet">{{ translate({ ident: "O3_STREET" }) }}</label>
                                         <div class="invalid-feedback">
                                             {{ translate({ ident: "DD_FORM_VALIDATION_STREET" }) }}
@@ -125,7 +128,7 @@
                                         </div>
                                     </div>
                                     <div class="form-floating mb-3 col-xl-8 ps-xl-0">
-                                        <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" placeholder="{{ translate({ ident: "O3_CITY" }) }}" autocomplete="shipping locality" value="{% if delivadr.oxaddress__oxcity.value is not null %}{{ delivadr.oxaddress__oxcity.value|raw }}{% else %}{{ deladr.oxaddress__oxcity|raw }}{% endif %}"{% if oView.isFieldRequired("oxaddress__oxcity") %} required{% endif %}>
+                                        <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" placeholder="{{ translate({ ident: "O3_CITY" }) }}" autocomplete="shipping locality" value="{% if delivadr.oxaddress__oxcity.value is not null %}{{ delivadr.oxaddress__oxcity.value|raw }}{% else %}{{ deladr.oxaddress__oxcity|raw }}{% endif %}"{% if oView.isFieldRequired("oxaddress__oxcity") %} required{% endif %} pattern=".*\p{L}.*">
                                         <label for="deladr_oxaddress__oxcity">{{ translate({ ident: "O3_CITY" }) }}</label>
                                         <div class="invalid-feedback">
                                             {{ translate({ ident: "DD_FORM_VALIDATION_CITY" }) }}
@@ -168,7 +171,7 @@
                                     </div>
                                 {% elseif sShippingCountryForm|default('') == 'register' %}
                                     <div class="form-floating mb-3">
-                                        <select disabled class="form-select" id="delCountrySelect" name="deladr[oxaddress__oxcountryid]" autocomplete="shipping country"{% if oView.isFieldRequired("oxaddress__oxcountryid") %} required{% endif %}>
+                                        <select class="form-select" id="delCountrySelect" name="deladr[oxaddress__oxcountryid]" autocomplete="shipping country"{% if oView.isFieldRequired("oxaddress__oxcountryid") %} required{% endif %}>
                                             <option value="">-</option>
                                             {% set blCountrySelected = false %}
                                             {% for country_id, country in oViewConf.getCountryList() %}
@@ -190,7 +193,7 @@
                                     </div>
 
                                     <div class="form-floating mb-3">
-                                        {% include "form/fieldset/state.html.twig" with {countrySelectId: "delCountrySelect", stateSelectName: "deladr[oxaddress__oxstateid]", selectedStateIdPrim: deladr.oxaddress__oxstateid, selectedStateId: delivadr.oxaddress__oxstateid.value, class: "form-select", disabled: true} %}
+                                        {% include "form/fieldset/state.html.twig" with {countrySelectId: "delCountrySelect", stateSelectName: "deladr[oxaddress__oxstateid]", selectedStateIdPrim: deladr.oxaddress__oxstateid, selectedStateId: delivadr.oxaddress__oxstateid.value, class: "form-select"} %}
                                         <label for="{{ countrySelectId }}">{{ translate({ ident: "DD_USER_LABEL_STATE" }) }}</label>
                                         <div class="invalid-feedback">{{ translate({ ident: "DD_FORM_VALIDATION_STATE" }) }}</div>
                                     </div>
@@ -318,7 +321,7 @@
                         {# Straße und Hausnummer #}
                         <div class="row">
                             <div class="form-floating mb-3 col-xl-8 pe-xl-0">
-                                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" placeholder="{{ translate({ ident: "O3_STREET" }) }}{% if oView.isFieldRequired("oxaddress__oxstreet") %}*{% endif %}" autocomplete="shipping street-address" value=""{% if oView.isFieldRequired("oxaddress__oxstreet") %} required{% endif %}>
+                                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" placeholder="{{ translate({ ident: "O3_STREET" }) }}{% if oView.isFieldRequired("oxaddress__oxstreet") %}*{% endif %}" autocomplete="shipping street-address" value=""{% if oView.isFieldRequired("oxaddress__oxstreet") %} required{% endif %} pattern=".*\p{L}.*|.*\S.*\S.*">
                                 <label for="deladr_oxaddress__oxstreet">{{ translate({ ident: "O3_STREET" }) }}{% if oView.isFieldRequired("oxaddress__oxstreet") %}*{% endif %}</label>
                                 <div class="invalid-feedback">
                                     {{ translate({ ident: "DD_FORM_VALIDATION_STREET" }) }}
@@ -344,7 +347,7 @@
                                 {% include "message/inputvalidation.html.twig" with {aErrors: aErrors.oxaddress__oxzip} %}
                             </div>
                             <div class="form-floating mb-3 col-xl-8 ps-xl-0">
-                                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" placeholder="{{ translate({ ident: "O3_CITY" }) }}{% if oView.isFieldRequired("oxaddress__oxcity") %}*{% endif %}" autocomplete="shipping locality" value=""{% if oView.isFieldRequired("oxaddress__oxcity") %} required{% endif %}>
+                                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" placeholder="{{ translate({ ident: "O3_CITY" }) }}{% if oView.isFieldRequired("oxaddress__oxcity") %}*{% endif %}" autocomplete="shipping locality" value=""{% if oView.isFieldRequired("oxaddress__oxcity") %} required{% endif %} pattern=".*\p{L}.*">
                                 <label for="deladr_oxaddress__oxcity">{{ translate({ ident: "O3_CITY" }) }}{% if oView.isFieldRequired("oxaddress__oxcity") %}*{% endif %}</label>
                                 <div class="invalid-feedback">
                                     {{ translate({ ident: "DD_FORM_VALIDATION_CITY" }) }}
@@ -399,7 +402,7 @@
         {% endif %}
 
         <div class="form-floating mb-3">
-            {% include "form/fieldset/salutation.html.twig" with {name: "deladr[oxaddress__oxsal]", value: delivadr.oxaddress__oxsal.value, value2: deladr.oxaddress__oxsal, class: "form-select", id: "deladr_oxaddress__oxsal", required: salRequired, disabled: true} %}
+            {% include "form/fieldset/salutation.html.twig" with {name: "deladr[oxaddress__oxsal]", value: delivadr.oxaddress__oxsal.value, value2: deladr.oxaddress__oxsal, class: "form-select", id: "deladr_oxaddress__oxsal", required: salRequired} %}
             <label for="deladr_oxaddress__oxsal">{{ translate({ ident: "TITLE" }) }}{% if oView.isFieldRequired("oxaddress__oxsal") %}*{% endif %}</label>
             <div class="invalid-feedback">
                 {{ translate({ ident: "DD_FORM_VALIDATION_TITLE" }) }}
@@ -407,7 +410,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxfname" name="deladr[oxaddress__oxfname]" maxlength="255" autocomplete="shipping given-name" value="{% if deladr.oxaddress__oxfname is not null %}{{ deladr.oxaddress__oxfname|raw }}{% else %}{{ delivadr.oxaddress__oxfname.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "FIRST_NAME" }) }}{% if oView.isFieldRequired("oxaddress__oxfname") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxfname") %} required{% endif %}>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxfname" name="deladr[oxaddress__oxfname]" maxlength="255" autocomplete="shipping given-name" value="{% if deladr.oxaddress__oxfname is not null %}{{ deladr.oxaddress__oxfname|raw }}{% else %}{{ delivadr.oxaddress__oxfname.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "FIRST_NAME" }) }}{% if oView.isFieldRequired("oxaddress__oxfname") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxfname") %} required{% endif %}>
             <label for="deladr_oxaddress__oxfname">{{ translate({ ident: "FIRST_NAME" }) }}{% if oView.isFieldRequired("oxaddress__oxfname") %}*{% endif %}</label>
             {% if oView.isFieldRequired("oxaddress__oxfname") %}
                 <div class="invalid-feedback">{{ translate({ ident: "DD_FORM_VALIDATION_FIRST_NAME" }) }}</div>
@@ -416,7 +419,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxlname" name="deladr[oxaddress__oxlname]" maxlength="255" autocomplete="shipping family-name" value="{% if deladr.oxaddress__oxlname is not null %}{{ deladr.oxaddress__oxlname|raw }}{% else %}{{ delivadr.oxaddress__oxlname.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "LAST_NAME" }) }}{% if oView.isFieldRequired("oxaddress__oxlname") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxlname") %} required{% endif %}>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxlname" name="deladr[oxaddress__oxlname]" maxlength="255" autocomplete="shipping family-name" value="{% if deladr.oxaddress__oxlname is not null %}{{ deladr.oxaddress__oxlname|raw }}{% else %}{{ delivadr.oxaddress__oxlname.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "LAST_NAME" }) }}{% if oView.isFieldRequired("oxaddress__oxlname") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxlname") %} required{% endif %}>
             <label for="deladr_oxaddress__oxlname">{{ translate({ ident: "LAST_NAME" }) }}{% if oView.isFieldRequired("oxaddress__oxlname") %}*{% endif %}</label>
             {% if oView.isFieldRequired("oxaddress__oxlname") %}
                 <div class="invalid-feedback">{{ translate({ ident: "DD_FORM_VALIDATION_LAST_NAME" }) }}</div>
@@ -425,7 +428,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxcompany" name="deladr[oxaddress__oxcompany]" maxlength="255" autocomplete="shipping organization" value="{% if deladr.oxaddress__oxcompany is not null %}{{ deladr.oxaddress__oxcompany|raw }}{% else %}{{ delivadr.oxaddress__oxcompany.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "COMPANY" }) }}{% if oView.isFieldRequired("oxaddress__oxcompany") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxcompany") %} required{% endif %}>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxcompany" name="deladr[oxaddress__oxcompany]" maxlength="255" autocomplete="shipping organization" value="{% if deladr.oxaddress__oxcompany is not null %}{{ deladr.oxaddress__oxcompany|raw }}{% else %}{{ delivadr.oxaddress__oxcompany.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "COMPANY" }) }}{% if oView.isFieldRequired("oxaddress__oxcompany") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxcompany") %} required{% endif %}>
             <label for="deladr_oxaddress__oxcompany">{{ translate({ ident: "COMPANY" }) }}{% if oView.isFieldRequired("oxaddress__oxcompany") %}*{% endif %}</label>
             {% if oView.isFieldRequired("oxaddress__oxcompany") %}
                 <div class="invalid-feedback">{{ translate({ ident: "DD_FORM_VALIDATION_COMPANY" }) }}</div>
@@ -434,7 +437,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxaddinfo" name="deladr[oxaddress__oxaddinfo]" maxlength="255" value="{% if deladr.oxaddress__oxaddinfo is not null %}{{ deladr.oxaddress__oxaddinfo|raw }}{% else %}{{ delivadr.oxaddress__oxaddinfo.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "ADDITIONAL_INFO" }) }}{% if oView.isFieldRequired("oxaddress__oxaddinfo") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxaddinfo") %} required{% endif %}>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxaddinfo" name="deladr[oxaddress__oxaddinfo]" maxlength="255" value="{% if deladr.oxaddress__oxaddinfo is not null %}{{ deladr.oxaddress__oxaddinfo|raw }}{% else %}{{ delivadr.oxaddress__oxaddinfo.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "ADDITIONAL_INFO" }) }}{% if oView.isFieldRequired("oxaddress__oxaddinfo") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxaddinfo") %} required{% endif %}>
             <label for="deladr_oxaddress__oxaddinfo">{{ translate({ ident: "ADDITIONAL_INFO" }) }}{% if oView.isFieldRequired("oxaddress__oxaddinfo") %}*{% endif %}</label>
             {% if oView.isFieldRequired("oxaddress__oxaddinfo") %}
                 <div class="invalid-feedback">{{ translate({ ident: "DD_FORM_VALIDATION_ADDITIONAL_INFO" }) }}</div>
@@ -444,17 +447,17 @@
 
         <div class="row">
             <div class="form-floating mb-3 col-xl-8 pe-xl-0">
-                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" value="{% if deladr.oxaddress__oxstreet is not null %}{{ deladr.oxaddress__oxstreet|raw }}{% else %}{{ delivadr.oxaddress__oxstreet.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "O3_STREET" }) }}{% if oView.isFieldRequired("oxaddress__oxstreet") %}*{% endif %}" autocomplete="shipping street-address" value=""{% if oView.isFieldRequired("oxaddress__oxstreet") %} required{% endif %}>
+                <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" value="{% if deladr.oxaddress__oxstreet is not null %}{{ deladr.oxaddress__oxstreet|raw }}{% else %}{{ delivadr.oxaddress__oxstreet.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "O3_STREET" }) }}{% if oView.isFieldRequired("oxaddress__oxstreet") %}*{% endif %}" autocomplete="shipping street-address" value=""{% if oView.isFieldRequired("oxaddress__oxstreet") %} required{% endif %} pattern=".*\p{L}.*|.*\S.*\S.*">
                 <label for="deladr_oxaddress__oxstreet">{{ translate({ ident: "O3_STREET" }) }}{% if oView.isFieldRequired("oxaddress__oxstreet") %}*{% endif %}</label>
+                <div class="invalid-feedback">
+                    {{ translate({ ident: "DD_FORM_VALIDATION_STREET" }) }}
+                </div>
                 {% if oView.isFieldRequired("oxaddress__oxstreet") %}
-                    <div class="invalid-feedback">
-                        {{ translate({ ident: "DD_FORM_VALIDATION_STREET" }) }}
-                    </div>
                     {% include "message/inputvalidation.html.twig" with {aErrors: aErrors.oxaddress__oxstreet} %}
                 {% endif %}
             </div>
             <div class="form-floating mb-3 col-xl-4">
-                <input disabled class="form-control" type="text" maxlength="16" name="deladr[oxaddress__oxstreetnr]" id="deladr_oxaddress__oxstreetnr" value="{% if deladr.oxaddress__oxstreetnr is not null %}{{ deladr.oxaddress__oxstreetnr|raw }}{% else %}{{ delivadr.oxaddress__oxstreetnr.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "O3_STREETNO" }) }}{% if oView.isFieldRequired("oxaddress__oxstreetnr") %}*{% endif %}" value=""{% if oView.isFieldRequired("oxaddress__oxstreetnr") %} required{% endif %}>
+                <input class="form-control" type="text" maxlength="16" name="deladr[oxaddress__oxstreetnr]" id="deladr_oxaddress__oxstreetnr" value="{% if deladr.oxaddress__oxstreetnr is not null %}{{ deladr.oxaddress__oxstreetnr|raw }}{% else %}{{ delivadr.oxaddress__oxstreetnr.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "O3_STREETNO" }) }}{% if oView.isFieldRequired("oxaddress__oxstreetnr") %}*{% endif %}" value=""{% if oView.isFieldRequired("oxaddress__oxstreetnr") %} required{% endif %}>
                 <label for="deladr_oxaddress__oxstreetnr">{{ translate({ ident: "O3_STREETNO" }) }}{% if oView.isFieldRequired("oxaddress__oxstreetnr") %}*{% endif %}</label>
                 {% if oView.isFieldRequired("oxaddress__oxstreetnr") %}
                     <div class="invalid-feedback">
@@ -466,22 +469,22 @@
 
         <div class="row">
             <div class="form-floating mb-3 col-xl-4">
-                <input disabled class="form-control" type="text" maxlength="50" name="deladr[oxaddress__oxzip]" id="deladr_oxaddress__oxzip" value="{% if deladr.oxaddress__oxzip is not null %}{{ deladr.oxaddress__oxzip|raw }}{% else %}{{ delivadr.oxaddress__oxzip.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "O3_POSTAL_CODE" }) }}{% if oView.isFieldRequired("oxaddress__oxzip") %}*{% endif %}" autocomplete="shipping postal-code"{% if oView.isFieldRequired("oxaddress__oxzip") %} required{% endif %}>
+                <input class="form-control" type="text" maxlength="50" name="deladr[oxaddress__oxzip]" id="deladr_oxaddress__oxzip" value="{% if deladr.oxaddress__oxzip is not null %}{{ deladr.oxaddress__oxzip|raw }}{% else %}{{ delivadr.oxaddress__oxzip.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "O3_POSTAL_CODE" }) }}{% if oView.isFieldRequired("oxaddress__oxzip") %}*{% endif %}" autocomplete="shipping postal-code"{% if oView.isFieldRequired("oxaddress__oxzip") %} required{% endif %}>
                 <label for="deladr_oxaddress__oxzip">{{ translate({ ident: "O3_POSTAL_CODE" }) }}{% if oView.isFieldRequired("oxaddress__oxzip") %}*{% endif %}</label>
+                <div class="invalid-feedback">
+                    {{ translate({ ident: "DD_FORM_VALIDATION_POSTAL_CODE" }) }}
+                </div>
                 {% if oView.isFieldRequired("oxaddress__oxzip") %}
-                    <div class="invalid-feedback">
-                        {{ translate({ ident: "DD_FORM_VALIDATION_POSTAL_CODE" }) }}
-                    </div>
                     {% include "message/inputvalidation.html.twig" with {aErrors: aErrors.oxaddress__oxzip} %}
                 {% endif %}
             </div>
             <div class="form-floating mb-3 col-xl-8 ps-xl-0">
-                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" value="{% if deladr.oxaddress__oxcity is not null %}{{ deladr.oxaddress__oxcity|raw }}{% else %}{{ delivadr.oxaddress__oxcity.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "O3_CITY" }) }}{% if oView.isFieldRequired("oxaddress__oxcity") %}*{% endif %}" autocomplete="shipping locality"{% if oView.isFieldRequired("oxaddress__oxcity") %} required{% endif %}>
+                <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" value="{% if deladr.oxaddress__oxcity is not null %}{{ deladr.oxaddress__oxcity|raw }}{% else %}{{ delivadr.oxaddress__oxcity.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "O3_CITY" }) }}{% if oView.isFieldRequired("oxaddress__oxcity") %}*{% endif %}" autocomplete="shipping locality"{% if oView.isFieldRequired("oxaddress__oxcity") %} required{% endif %} pattern=".*\p{L}.*">
                 <label for="deladr_oxaddress__oxcity">{{ translate({ ident: "O3_CITY" }) }}{% if oView.isFieldRequired("oxaddress__oxcity") %}*{% endif %}</label>
+                <div class="invalid-feedback">
+                    {{ translate({ ident: "DD_FORM_VALIDATION_CITY" }) }}
+                </div>
                 {% if oView.isFieldRequired("oxaddress__oxcity") %}
-                    <div class="invalid-feedback">
-                        {{ translate({ ident: "DD_FORM_VALIDATION_CITY" }) }}
-                    </div>
                     {% include "message/inputvalidation.html.twig" with {aErrors: aErrors.oxaddress__oxcity} %}
                 {% endif %}
             </div>
@@ -491,7 +494,7 @@
         {{ block('form_user_shipping_country') }}
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxfon" name="deladr[oxaddress__oxfon]" maxlength="128" value="{% if deladr.oxaddress__oxfon is not null %}{{ deladr.oxaddress__oxfon|raw }}{% else %}{{ delivadr.oxaddress__oxfon.value|raw }}{% endif %}" autocomplete="shipping tel" placeholder="{{ translate({ ident: "PHONE" }) }}{% if oView.isFieldRequired("oxaddress__oxfon") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxfon") %} required{% endif %}>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxfon" name="deladr[oxaddress__oxfon]" maxlength="128" value="{% if deladr.oxaddress__oxfon is not null %}{{ deladr.oxaddress__oxfon|raw }}{% else %}{{ delivadr.oxaddress__oxfon.value|raw }}{% endif %}" autocomplete="shipping tel" placeholder="{{ translate({ ident: "PHONE" }) }}{% if oView.isFieldRequired("oxaddress__oxfon") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxfon") %} required{% endif %}>
             <label for="deladr_oxaddress__oxfon">{{ translate({ ident: "PHONE" }) }}{% if oView.isFieldRequired("oxaddress__oxfon") %}*{% endif %}</label>
             {% if oView.isFieldRequired("oxaddress__oxfon") %}
                 <div class="invalid-feedback">{{ translate({ ident: "DD_FORM_VALIDATION_PHONE" }) }}</div>
@@ -500,7 +503,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxfax" name="deladr[oxaddress__oxfax]" maxlength="128" value="{% if deladr.oxaddress__oxfax is not null %}{{ deladr.oxaddress__oxfax|raw }}{% else %}{{ delivadr.oxaddress__oxfax.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "FAX" }) }}{% if oView.isFieldRequired("oxaddress__oxfax") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxfax") %} required{% endif %}>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxfax" name="deladr[oxaddress__oxfax]" maxlength="128" value="{% if deladr.oxaddress__oxfax is not null %}{{ deladr.oxaddress__oxfax|raw }}{% else %}{{ delivadr.oxaddress__oxfax.value|raw }}{% endif %}" placeholder="{{ translate({ ident: "FAX" }) }}{% if oView.isFieldRequired("oxaddress__oxfax") %}*{% endif %}"{% if oView.isFieldRequired("oxaddress__oxfax") %} required{% endif %}>
             <label for="deladr_oxaddress__oxfax">{{ translate({ ident: "FAX" }) }}{% if oView.isFieldRequired("oxaddress__oxfax") %}*{% endif %}</label>
             {% if oView.isFieldRequired("oxaddress__oxfax") %}
                 <div class="invalid-feedback">{{ translate({ ident: "DD_FORM_VALIDATION_FAX" }) }}</div>
@@ -510,3 +513,4 @@
 
     </div>
 {% endif %}
+</fieldset>
