@@ -53,7 +53,7 @@
                     [{block name="user_checkout_registration_shipping_address_body"}]
 
                         <div class="form-check">
-                            <input data-bs-toggle="collapse" data-bs-target="#user__shippingaddress-change" class="form-check-input" type="checkbox" name="blshowshipaddress" value="0" id="user__shippingaddress-chance"[{if !$oView->showShipAddress()}] checked[{/if}] aria-controls="user__shippingaddress-change">
+                            <input class="form-check-input" type="checkbox" name="blshowshipaddress" value="0" id="user__shippingaddress-chance"[{if !$oView->showShipAddress()}] checked[{/if}] aria-controls="user__shippingaddress-change" aria-expanded="[{if $oView->showShipAddress()}]true[{else}]false[{/if}]">
                             <label class="form-check-label" for="user__shippingaddress-chance">
                                 [{oxmultilang ident="USE_BILLINGADDRESS_FOR_SHIPPINGADDRESS"}]
                             </label>

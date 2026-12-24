@@ -21,6 +21,12 @@
         [{oxscript include="js/widget/shippingaddress.js" priority=10}]
     [{/if}]
 
+    [{if $oxcmp_shop->oxshops__oxproductive->value}]
+        [{oxscript include="js/widget/validate.min.js" priority=10}]
+    [{else}]
+        [{oxscript include="js/widget/validate.js" priority=10}]
+    [{/if}]
+
     <form action="[{$oViewConf->getSelfActionLink()}]" name="order" method="post" class="needs-validation" novalidate>
         [{block name="user_form"}]
             [{assign var="aErrors" value=$oView->getFieldValidationErrors()}]
@@ -72,7 +78,7 @@
 
                     [{block name="user_shipping_address_choice"}]
                         <div class="form-check">
-                            <input data-bs-toggle="collapse" data-bs-target="#user__shippingaddress-change" class="form-check-input" type="checkbox" name="blshowshipaddress" value="0" id="user__shippingaddress-chance"[{if !$oView->showShipAddress()}] checked[{/if}] aria-controls="user__shippingaddress-change">
+                            <input class="form-check-input" type="checkbox" name="blshowshipaddress" value="0" id="user__shippingaddress-chance"[{if !$oView->showShipAddress()}] checked[{/if}] aria-controls="user__shippingaddress-change" aria-expanded="[{if $oView->showShipAddress()}]true[{else}]false[{/if}]">
                             <label class="form-check-label" for="user__shippingaddress-chance">
                                 [{oxmultilang ident="USE_BILLINGADDRESS_FOR_SHIPPINGADDRESS"}]
                             </label>

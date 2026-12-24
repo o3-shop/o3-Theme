@@ -7,6 +7,9 @@
     [{assign var="deladr"  value=$oConfig->getRequestParameter('deladr')}]
 [{/if}]
 
+[{* Disabled while "use billing address as shipping address" is ticked: the fields are then neither validated nor sent, as the server ignores them. js/widget/shippingaddress.js keeps it in step with the checkbox. *}]
+<fieldset id="user__shippingaddress-fields" class="user__shippingaddress-fields">
+
 [{if $oxcmp_user}]
     [{assign var="aUserAddresses" value=$oxcmp_user->getUserAddresses()}]
 
@@ -100,7 +103,7 @@
                                 [{* Straße und Hausnummer *}]
                                 <div class="row">
                                     <div class="form-floating mb-3 col-xl-8 pe-xl-0">
-                                        <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" placeholder="[{oxmultilang ident="O3_STREET"}]" autocomplete="shipping street-address" value="[{if isset( $delivadr->oxaddress__oxstreet->value )}][{$delivadr->oxaddress__oxstreet->value}][{else}][{$deladr.oxaddress__oxstreet}][{/if}]"[{if $oView->isFieldRequired(oxaddress__oxstreet)}] required[{/if}]>
+                                        <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" placeholder="[{oxmultilang ident="O3_STREET"}]" autocomplete="shipping street-address" value="[{if isset( $delivadr->oxaddress__oxstreet->value )}][{$delivadr->oxaddress__oxstreet->value}][{else}][{$deladr.oxaddress__oxstreet}][{/if}]"[{if $oView->isFieldRequired(oxaddress__oxstreet)}] required[{/if}] pattern=".*\p{L}.*|.*\S.*\S.*">
                                         <label for="deladr_oxaddress__oxstreet">[{oxmultilang ident="O3_STREET"}]</label>
                                         <div class="invalid-feedback">
                                             [{oxmultilang ident="DD_FORM_VALIDATION_STREET"}]
@@ -125,7 +128,7 @@
                                         </div>
                                     </div>
                                     <div class="form-floating mb-3 col-xl-8 ps-xl-0">
-                                        <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" placeholder="[{oxmultilang ident="O3_CITY"}]" autocomplete="shipping locality" value="[{if isset( $delivadr->oxaddress__oxcity->value )}][{$delivadr->oxaddress__oxcity->value}][{else}][{$deladr.oxaddress__oxcity}][{/if}]"[{if $oView->isFieldRequired(oxaddress__oxcity)}] required[{/if}]>
+                                        <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" placeholder="[{oxmultilang ident="O3_CITY"}]" autocomplete="shipping locality" value="[{if isset( $delivadr->oxaddress__oxcity->value )}][{$delivadr->oxaddress__oxcity->value}][{else}][{$deladr.oxaddress__oxcity}][{/if}]"[{if $oView->isFieldRequired(oxaddress__oxcity)}] required[{/if}] pattern=".*\p{L}.*">
                                         <label for="deladr_oxaddress__oxcity">[{oxmultilang ident="O3_CITY"}]</label>
                                         <div class="invalid-feedback">
                                             [{oxmultilang ident="DD_FORM_VALIDATION_CITY"}]
@@ -264,7 +267,7 @@
                         [{* Straße und Hausnummer *}]
                         <div class="row">
                             <div class="form-floating mb-3 col-xl-8 pe-xl-0">
-                                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" placeholder="[{oxmultilang ident="O3_STREET"}][{if $oView->isFieldRequired(oxaddress__oxstreet)}]*[{/if}]" autocomplete="shipping street-address" value=""[{if $oView->isFieldRequired(oxaddress__oxstreet)}] required[{/if}]>
+                                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" placeholder="[{oxmultilang ident="O3_STREET"}][{if $oView->isFieldRequired(oxaddress__oxstreet)}]*[{/if}]" autocomplete="shipping street-address" value=""[{if $oView->isFieldRequired(oxaddress__oxstreet)}] required[{/if}] pattern=".*\p{L}.*|.*\S.*\S.*">
                                 <label for="deladr_oxaddress__oxstreet">[{oxmultilang ident="O3_STREET"}][{if $oView->isFieldRequired(oxaddress__oxstreet)}]*[{/if}]</label>
                                 <div class="invalid-feedback">
                                     [{oxmultilang ident="DD_FORM_VALIDATION_STREET"}]
@@ -290,7 +293,7 @@
                                 [{include file="message/inputvalidation.tpl" aErrors=$aErrors.oxaddress__oxzip}]
                             </div>
                             <div class="form-floating mb-3 col-xl-8 ps-xl-0">
-                                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" placeholder="[{oxmultilang ident="O3_CITY"}][{if $oView->isFieldRequired(oxaddress__oxcity)}]*[{/if}]" autocomplete="shipping locality" value=""[{if $oView->isFieldRequired(oxaddress__oxcity)}] required[{/if}]>
+                                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" placeholder="[{oxmultilang ident="O3_CITY"}][{if $oView->isFieldRequired(oxaddress__oxcity)}]*[{/if}]" autocomplete="shipping locality" value=""[{if $oView->isFieldRequired(oxaddress__oxcity)}] required[{/if}] pattern=".*\p{L}.*">
                                 <label for="deladr_oxaddress__oxcity">[{oxmultilang ident="O3_CITY"}][{if $oView->isFieldRequired(oxaddress__oxcity)}]*[{/if}]</label>
                                 <div class="invalid-feedback">
                                     [{oxmultilang ident="DD_FORM_VALIDATION_CITY"}]
@@ -382,7 +385,7 @@
         [{/if}]
 
         <div class="form-floating mb-3">
-            [{include file="form/fieldset/salutation.tpl" name="deladr[oxaddress__oxsal]" value=$delivadr->oxaddress__oxsal->value value2=$deladr.oxaddress__oxsal class="form-select" id="deladr_oxaddress__oxsal" required=$salRequired disabled=true}]
+            [{include file="form/fieldset/salutation.tpl" name="deladr[oxaddress__oxsal]" value=$delivadr->oxaddress__oxsal->value value2=$deladr.oxaddress__oxsal class="form-select" id="deladr_oxaddress__oxsal" required=$salRequired}]
             <label for="deladr_oxaddress__oxsal">[{oxmultilang ident="TITLE"}][{if $oView->isFieldRequired(oxaddress__oxsal)}]*[{/if}]</label>
             <div class="invalid-feedback">
                 [{oxmultilang ident="DD_FORM_VALIDATION_TITLE"}]
@@ -390,7 +393,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxfname" name="deladr[oxaddress__oxfname]" maxlength="255" autocomplete="shipping given-name" value="[{if isset( $deladr.oxaddress__oxfname )}][{$deladr.oxaddress__oxfname}][{else}][{$delivadr->oxaddress__oxfname->value}][{/if}]" placeholder="[{oxmultilang ident="FIRST_NAME"}][{if $oView->isFieldRequired(oxaddress__oxfname)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxfname)}] required[{/if}]>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxfname" name="deladr[oxaddress__oxfname]" maxlength="255" autocomplete="shipping given-name" value="[{if isset( $deladr.oxaddress__oxfname )}][{$deladr.oxaddress__oxfname}][{else}][{$delivadr->oxaddress__oxfname->value}][{/if}]" placeholder="[{oxmultilang ident="FIRST_NAME"}][{if $oView->isFieldRequired(oxaddress__oxfname)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxfname)}] required[{/if}]>
             <label for="deladr_oxaddress__oxfname">[{oxmultilang ident="FIRST_NAME"}][{if $oView->isFieldRequired(oxaddress__oxfname)}]*[{/if}]</label>
             [{if $oView->isFieldRequired(oxaddress__oxfname)}]
                 <div class="invalid-feedback">[{oxmultilang ident="DD_FORM_VALIDATION_FIRST_NAME"}]</div>
@@ -399,7 +402,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxlname" name="deladr[oxaddress__oxlname]" maxlength="255" autocomplete="shipping family-name" value="[{if isset( $deladr.oxaddress__oxlname )}][{$deladr.oxaddress__oxlname}][{else}][{$delivadr->oxaddress__oxlname->value}][{/if}]" placeholder="[{oxmultilang ident="LAST_NAME"}][{if $oView->isFieldRequired(oxaddress__oxlname)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxlname)}] required[{/if}]>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxlname" name="deladr[oxaddress__oxlname]" maxlength="255" autocomplete="shipping family-name" value="[{if isset( $deladr.oxaddress__oxlname )}][{$deladr.oxaddress__oxlname}][{else}][{$delivadr->oxaddress__oxlname->value}][{/if}]" placeholder="[{oxmultilang ident="LAST_NAME"}][{if $oView->isFieldRequired(oxaddress__oxlname)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxlname)}] required[{/if}]>
             <label for="deladr_oxaddress__oxlname">[{oxmultilang ident="LAST_NAME"}][{if $oView->isFieldRequired(oxaddress__oxlname)}]*[{/if}]</label>
             [{if $oView->isFieldRequired(oxaddress__oxlname)}]
                 <div class="invalid-feedback">[{oxmultilang ident="DD_FORM_VALIDATION_LAST_NAME"}]</div>
@@ -408,7 +411,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxcompany" name="deladr[oxaddress__oxcompany]" maxlength="255" autocomplete="shipping organization" value="[{if isset( $deladr.oxaddress__oxcompany )}][{$deladr.oxaddress__oxcompany}][{else}][{$delivadr->oxaddress__oxcompany->value}][{/if}]" placeholder="[{oxmultilang ident="COMPANY"}][{if $oView->isFieldRequired(oxaddress__oxcompany)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxcompany)}] required[{/if}]>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxcompany" name="deladr[oxaddress__oxcompany]" maxlength="255" autocomplete="shipping organization" value="[{if isset( $deladr.oxaddress__oxcompany )}][{$deladr.oxaddress__oxcompany}][{else}][{$delivadr->oxaddress__oxcompany->value}][{/if}]" placeholder="[{oxmultilang ident="COMPANY"}][{if $oView->isFieldRequired(oxaddress__oxcompany)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxcompany)}] required[{/if}]>
             <label for="deladr_oxaddress__oxcompany">[{oxmultilang ident="COMPANY"}][{if $oView->isFieldRequired(oxaddress__oxcompany)}]*[{/if}]</label>
             [{if $oView->isFieldRequired(oxaddress__oxcompany)}]
                 <div class="invalid-feedback">[{oxmultilang ident="DD_FORM_VALIDATION_COMPANY"}]</div>
@@ -417,7 +420,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxaddinfo" name="deladr[oxaddress__oxaddinfo]" maxlength="255" value="[{if isset( $deladr.oxaddress__oxaddinfo )}][{$deladr.oxaddress__oxaddinfo}][{else}][{$delivadr->oxaddress__oxaddinfo->value}][{/if}]" placeholder="[{oxmultilang ident="ADDITIONAL_INFO"}][{if $oView->isFieldRequired(oxaddress__oxaddinfo)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxaddinfo)}] required[{/if}]>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxaddinfo" name="deladr[oxaddress__oxaddinfo]" maxlength="255" value="[{if isset( $deladr.oxaddress__oxaddinfo )}][{$deladr.oxaddress__oxaddinfo}][{else}][{$delivadr->oxaddress__oxaddinfo->value}][{/if}]" placeholder="[{oxmultilang ident="ADDITIONAL_INFO"}][{if $oView->isFieldRequired(oxaddress__oxaddinfo)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxaddinfo)}] required[{/if}]>
             <label for="deladr_oxaddress__oxaddinfo">[{oxmultilang ident="ADDITIONAL_INFO"}][{if $oView->isFieldRequired(oxaddress__oxaddinfo)}]*[{/if}]</label>
             [{if $oView->isFieldRequired(oxaddress__oxaddinfo)}]
                 <div class="invalid-feedback">[{oxmultilang ident="DD_FORM_VALIDATION_ADDITIONAL_INFO"}]</div>
@@ -427,17 +430,17 @@
 
         <div class="row">
             <div class="form-floating mb-3 col-xl-8 pe-xl-0">
-                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" value="[{if isset( $deladr.oxaddress__oxstreet )}][{$deladr.oxaddress__oxstreet}][{else}][{$delivadr->oxaddress__oxstreet->value}][{/if}]" placeholder="[{oxmultilang ident="O3_STREET"}][{if $oView->isFieldRequired(oxaddress__oxstreet)}]*[{/if}]" autocomplete="shipping street-address" value=""[{if $oView->isFieldRequired(oxaddress__oxstreet)}] required[{/if}]>
+                <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxstreet]" id="deladr_oxaddress__oxstreet" value="[{if isset( $deladr.oxaddress__oxstreet )}][{$deladr.oxaddress__oxstreet}][{else}][{$delivadr->oxaddress__oxstreet->value}][{/if}]" placeholder="[{oxmultilang ident="O3_STREET"}][{if $oView->isFieldRequired(oxaddress__oxstreet)}]*[{/if}]" autocomplete="shipping street-address" value=""[{if $oView->isFieldRequired(oxaddress__oxstreet)}] required[{/if}] pattern=".*\p{L}.*|.*\S.*\S.*">
                 <label for="deladr_oxaddress__oxstreet">[{oxmultilang ident="O3_STREET"}][{if $oView->isFieldRequired(oxaddress__oxstreet)}]*[{/if}]</label>
+                <div class="invalid-feedback">
+                    [{oxmultilang ident="DD_FORM_VALIDATION_STREET"}]
+                </div>
                 [{if $oView->isFieldRequired(oxaddress__oxstreet)}]
-                    <div class="invalid-feedback">
-                        [{oxmultilang ident="DD_FORM_VALIDATION_STREET"}]
-                    </div>
                     [{include file="message/inputvalidation.tpl" aErrors=$aErrors.oxaddress__oxstreet}]
                 [{/if}]
             </div>
             <div class="form-floating mb-3 col-xl-4">
-                <input disabled class="form-control" type="text" maxlength="16" name="deladr[oxaddress__oxstreetnr]" id="deladr_oxaddress__oxstreetnr" value="[{if isset( $deladr.oxaddress__oxstreetnr )}][{$deladr.oxaddress__oxstreetnr}][{else}][{$delivadr->oxaddress__oxstreetnr->value}][{/if}]" placeholder="[{oxmultilang ident="O3_STREETNO"}][{if $oView->isFieldRequired(oxaddress__oxstreetnr)}]*[{/if}]" value=""[{if $oView->isFieldRequired(oxaddress__oxstreetnr)}] required[{/if}]>
+                <input class="form-control" type="text" maxlength="16" name="deladr[oxaddress__oxstreetnr]" id="deladr_oxaddress__oxstreetnr" value="[{if isset( $deladr.oxaddress__oxstreetnr )}][{$deladr.oxaddress__oxstreetnr}][{else}][{$delivadr->oxaddress__oxstreetnr->value}][{/if}]" placeholder="[{oxmultilang ident="O3_STREETNO"}][{if $oView->isFieldRequired(oxaddress__oxstreetnr)}]*[{/if}]" value=""[{if $oView->isFieldRequired(oxaddress__oxstreetnr)}] required[{/if}]>
                 <label for="deladr_oxaddress__oxstreetnr">[{oxmultilang ident="O3_STREETNO"}][{if $oView->isFieldRequired(oxaddress__oxstreetnr)}]*[{/if}]</label>
                 [{if $oView->isFieldRequired(oxaddress__oxstreetnr)}]
                     <div class="invalid-feedback">
@@ -449,22 +452,22 @@
 
         <div class="row">
             <div class="form-floating mb-3 col-xl-4">
-                <input disabled class="form-control" type="text" maxlength="50" name="deladr[oxaddress__oxzip]" id="deladr_oxaddress__oxzip" value="[{if isset( $deladr.oxaddress__oxzip )}][{$deladr.oxaddress__oxzip}][{else}][{$delivadr->oxaddress__oxzip->value}][{/if}]" placeholder="[{oxmultilang ident="O3_POSTAL_CODE"}][{if $oView->isFieldRequired(oxaddress__oxzip)}]*[{/if}]" autocomplete="shipping postal-code"[{if $oView->isFieldRequired(oxaddress__oxzip)}] required[{/if}]>
+                <input class="form-control" type="text" maxlength="50" name="deladr[oxaddress__oxzip]" id="deladr_oxaddress__oxzip" value="[{if isset( $deladr.oxaddress__oxzip )}][{$deladr.oxaddress__oxzip}][{else}][{$delivadr->oxaddress__oxzip->value}][{/if}]" placeholder="[{oxmultilang ident="O3_POSTAL_CODE"}][{if $oView->isFieldRequired(oxaddress__oxzip)}]*[{/if}]" autocomplete="shipping postal-code"[{if $oView->isFieldRequired(oxaddress__oxzip)}] required[{/if}]>
                 <label for="deladr_oxaddress__oxzip">[{oxmultilang ident="O3_POSTAL_CODE"}][{if $oView->isFieldRequired(oxaddress__oxzip)}]*[{/if}]</label>
+                <div class="invalid-feedback">
+                    [{oxmultilang ident="DD_FORM_VALIDATION_POSTAL_CODE"}]
+                </div>
                 [{if $oView->isFieldRequired(oxaddress__oxzip)}]
-                    <div class="invalid-feedback">
-                        [{oxmultilang ident="DD_FORM_VALIDATION_POSTAL_CODE"}]
-                    </div>
                     [{include file="message/inputvalidation.tpl" aErrors=$aErrors.oxaddress__oxzip}]
                 [{/if}]
             </div>
             <div class="form-floating mb-3 col-xl-8 ps-xl-0">
-                <input disabled class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" value="[{if isset( $deladr.oxaddress__oxcity )}][{$deladr.oxaddress__oxcity}][{else}][{$delivadr->oxaddress__oxcity->value}][{/if}]" placeholder="[{oxmultilang ident="O3_CITY"}][{if $oView->isFieldRequired(oxaddress__oxcity)}]*[{/if}]" autocomplete="shipping locality"[{if $oView->isFieldRequired(oxaddress__oxcity)}] required[{/if}]>
+                <input class="form-control" type="text" maxlength="255" name="deladr[oxaddress__oxcity]" id="deladr_oxaddress__oxcity" value="[{if isset( $deladr.oxaddress__oxcity )}][{$deladr.oxaddress__oxcity}][{else}][{$delivadr->oxaddress__oxcity->value}][{/if}]" placeholder="[{oxmultilang ident="O3_CITY"}][{if $oView->isFieldRequired(oxaddress__oxcity)}]*[{/if}]" autocomplete="shipping locality"[{if $oView->isFieldRequired(oxaddress__oxcity)}] required[{/if}] pattern=".*\p{L}.*">
                 <label for="deladr_oxaddress__oxcity">[{oxmultilang ident="O3_CITY"}][{if $oView->isFieldRequired(oxaddress__oxcity)}]*[{/if}]</label>
+                <div class="invalid-feedback">
+                    [{oxmultilang ident="DD_FORM_VALIDATION_CITY"}]
+                </div>
                 [{if $oView->isFieldRequired(oxaddress__oxcity)}]
-                    <div class="invalid-feedback">
-                        [{oxmultilang ident="DD_FORM_VALIDATION_CITY"}]
-                    </div>
                     [{include file="message/inputvalidation.tpl" aErrors=$aErrors.oxaddress__oxcity}]
                 [{/if}]
             </div>
@@ -472,7 +475,7 @@
 
         [{block name="form_user_shipping_country"}]
             <div class="form-floating mb-3">
-                <select disabled class="form-select" id="delCountrySelect" name="deladr[oxaddress__oxcountryid]" autocomplete="shipping country"[{if $oView->isFieldRequired(oxaddress__oxcountryid)}] required[{/if}]>
+                <select class="form-select" id="delCountrySelect" name="deladr[oxaddress__oxcountryid]" autocomplete="shipping country"[{if $oView->isFieldRequired(oxaddress__oxcountryid)}] required[{/if}]>
                     <option value="">-</option>
                     [{assign var="blCountrySelected" value=false}]
                     [{foreach from=$oViewConf->getCountryList() item=country key=country_id}]
@@ -502,15 +505,14 @@
                 stateSelectName="deladr[oxaddress__oxstateid]"
                 selectedStateIdPrim=$deladr.oxaddress__oxstateid
                 selectedStateId=$delivadr->oxaddress__oxstateid->value
-                class="form-select"
-                disabled=true}]
+                class="form-select"}]
                 <label for="[{$countrySelectId}]">[{oxmultilang ident="DD_USER_LABEL_STATE"}]</label>
                 <div class="invalid-feedback">[{oxmultilang ident="DD_FORM_VALIDATION_STATE"}]</div>
             </div>
         [{/block}]
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxfon" name="deladr[oxaddress__oxfon]" maxlength="128" value="[{if isset( $deladr.oxaddress__oxfon )}][{$deladr.oxaddress__oxfon}][{else}][{$delivadr->oxaddress__oxfon->value}][{/if}]" autocomplete="shipping tel" placeholder="[{oxmultilang ident="PHONE"}][{if $oView->isFieldRequired(oxaddress__oxfon)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxfon)}] required[{/if}]>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxfon" name="deladr[oxaddress__oxfon]" maxlength="128" value="[{if isset( $deladr.oxaddress__oxfon )}][{$deladr.oxaddress__oxfon}][{else}][{$delivadr->oxaddress__oxfon->value}][{/if}]" autocomplete="shipping tel" placeholder="[{oxmultilang ident="PHONE"}][{if $oView->isFieldRequired(oxaddress__oxfon)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxfon)}] required[{/if}]>
             <label for="deladr_oxaddress__oxfon">[{oxmultilang ident="PHONE"}][{if $oView->isFieldRequired(oxaddress__oxfon)}]*[{/if}]</label>
             [{if $oView->isFieldRequired(oxaddress__oxfon)}]
                 <div class="invalid-feedback">[{oxmultilang ident="DD_FORM_VALIDATION_PHONE"}]</div>
@@ -519,7 +521,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input disabled type="text" class="form-control" id="deladr_oxaddress__oxfax" name="deladr[oxaddress__oxfax]" maxlength="128" value="[{if isset( $deladr.oxaddress__oxfax )}][{$deladr.oxaddress__oxfax}][{else}][{$delivadr->oxaddress__oxfax->value}][{/if}]" placeholder="[{oxmultilang ident="FAX"}][{if $oView->isFieldRequired(oxaddress__oxfax)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxfax)}] required[{/if}]>
+            <input type="text" class="form-control" id="deladr_oxaddress__oxfax" name="deladr[oxaddress__oxfax]" maxlength="128" value="[{if isset( $deladr.oxaddress__oxfax )}][{$deladr.oxaddress__oxfax}][{else}][{$delivadr->oxaddress__oxfax->value}][{/if}]" placeholder="[{oxmultilang ident="FAX"}][{if $oView->isFieldRequired(oxaddress__oxfax)}]*[{/if}]"[{if $oView->isFieldRequired(oxaddress__oxfax)}] required[{/if}]>
             <label for="deladr_oxaddress__oxfax">[{oxmultilang ident="FAX"}][{if $oView->isFieldRequired(oxaddress__oxfax)}]*[{/if}]</label>
             [{if $oView->isFieldRequired(oxaddress__oxfax)}]
                 <div class="invalid-feedback">[{oxmultilang ident="DD_FORM_VALIDATION_FAX"}]</div>
@@ -529,3 +531,4 @@
 
     </div>
 [{/if}]
+</fieldset>
