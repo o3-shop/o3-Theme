@@ -78,7 +78,7 @@
 
 <div class="row">
     <div class="form-floating mb-3 col-lg-9 pe-xl-0">
-        <input type="text" class="form-control" id="invadr_oxuser__oxstreet" name="invadr[oxuser__oxstreet]" value="[{if isset( $invadr.oxuser__oxstreet )}][{$invadr.oxuser__oxstreet}][{else}][{$oxcmp_user->oxuser__oxstreet->value}][{/if}]" maxlength="255" placeholder="[{oxmultilang ident="O3_STREET"}][{if $oView->isFieldRequired(oxuser__oxstreet) || $oView->isFieldRequired(oxuser__oxstreetnr)}]*[{/if}]"[{if $oView->isFieldRequired(oxuser__oxstreet)}] required[{/if}] autocomplete="billing street-address">
+        <input type="text" class="form-control" id="invadr_oxuser__oxstreet" name="invadr[oxuser__oxstreet]" value="[{if isset( $invadr.oxuser__oxstreet )}][{$invadr.oxuser__oxstreet}][{else}][{$oxcmp_user->oxuser__oxstreet->value}][{/if}]" maxlength="255" placeholder="[{oxmultilang ident="O3_STREET"}][{if $oView->isFieldRequired(oxuser__oxstreet) || $oView->isFieldRequired(oxuser__oxstreetnr)}]*[{/if}]"[{if $oView->isFieldRequired(oxuser__oxstreet)}] required[{/if}] pattern=".*\p{L}.*|.*\S.*\S.*" autocomplete="billing street-address">
         <label for="invadr_oxuser__oxstreet">[{oxmultilang ident="O3_STREET"}][{if $oView->isFieldRequired(oxuser__oxstreet) || $oView->isFieldRequired(oxuser__oxstreetnr)}]*[{/if}]</label>
         <div class="invalid-feedback">
             [{oxmultilang ident="DD_FORM_VALIDATION_STREET"}]
@@ -96,7 +96,7 @@
 </div>
 
 <div class="row">
-    <div class="form-floating mb-3 col-lg-3">
+    <div class="form-floating mb-3 col-lg-4">
         <input type="text" class="form-control" id="invadr_oxuser__oxzip" name="invadr[oxuser__oxzip]" value="[{if isset( $invadr.oxuser__oxzip )}][{$invadr.oxuser__oxzip}][{else}][{$oxcmp_user->oxuser__oxzip->value}][{/if}]" maxlength="16" placeholder="[{oxmultilang ident="O3_POSTAL_CODE"}][{if $oView->isFieldRequired(oxuser__oxzip) || $oView->isFieldRequired(oxuser__oxcity)}]*[{/if}]"[{if $oView->isFieldRequired(oxuser__oxzip)}] required[{/if}] autocomplete="billing postal-code">
         <label for="invadr_oxuser__oxzip">[{oxmultilang ident="O3_POSTAL_CODE"}][{if $oView->isFieldRequired(oxuser__oxzip) || $oView->isFieldRequired(oxuser__oxcity)}]*[{/if}]</label>
         <div class="invalid-feedback">
@@ -104,8 +104,8 @@
         </div>
         [{include file="message/inputvalidation.tpl" aErrors=$aErrors.oxuser__oxzip}]
     </div>
-    <div class="form-floating mb-3 col-lg-9 ps-xl-0">
-        <input type="text" class="form-control" id="invadr_oxuser__oxcity" name="invadr[oxuser__oxcity]" value="[{if isset( $invadr.oxuser__oxcity )}][{$invadr.oxuser__oxcity}][{else}][{$oxcmp_user->oxuser__oxcity->value}][{/if}]" maxlength="255" placeholder="[{oxmultilang ident="O3_CITY"}][{if $oView->isFieldRequired(oxuser__oxzip) || $oView->isFieldRequired(oxuser__oxcity)}]*[{/if}]"[{if $oView->isFieldRequired(oxuser__oxcity)}] required[{/if}] autocomplete="billing locality">
+    <div class="form-floating mb-3 col-lg-8 ps-xl-0">
+        <input type="text" class="form-control" id="invadr_oxuser__oxcity" name="invadr[oxuser__oxcity]" value="[{if isset( $invadr.oxuser__oxcity )}][{$invadr.oxuser__oxcity}][{else}][{$oxcmp_user->oxuser__oxcity->value}][{/if}]" maxlength="255" placeholder="[{oxmultilang ident="O3_CITY"}][{if $oView->isFieldRequired(oxuser__oxzip) || $oView->isFieldRequired(oxuser__oxcity)}]*[{/if}]"[{if $oView->isFieldRequired(oxuser__oxcity)}] required[{/if}] pattern=".*\p{L}.*" autocomplete="billing locality">
         <label for="invadr_oxuser__oxcity">[{oxmultilang ident="O3_CITY"}][{if $oView->isFieldRequired(oxuser__oxzip) || $oView->isFieldRequired(oxuser__oxcity)}]*[{/if}]</label>
         <div class="invalid-feedback">
             [{oxmultilang ident="DD_FORM_VALIDATION_CITY"}]
